@@ -66,6 +66,29 @@ export const UI_LABELS = {
     [USER_ROLES.ADMIN]: "Administrator",
 } as const;
 
+export const DOCUMENT_TYPES = {
+    STUDENT_WELCOME_PACK: "student_welcome_pack",
+} as const;
+
+export const DOCUMENT_OPTIONS = [
+    {
+        value: DOCUMENT_TYPES.STUDENT_WELCOME_PACK,
+        label: "Student Welcome Pack",
+    },
+] as const;
+
+// Helper lookup map to allow instant label translation inside list table cell grids
+export const DOCUMENT_LABEL_MAP: Record<string, string> = Object.fromEntries(
+    DOCUMENT_OPTIONS.map((opt) => [opt.value, opt.label])
+);
+
+export const DOCUMENT_STATUS = {
+    PENDING: "pending",
+    PROCESSING: "processing",
+    COMPLETED: "completed",
+    FAILED: "failed",
+} as const;
+
 //validation checks for any env vars can be added here
 const envSchema = z.object({
     VITE_BACKEND_BASE_URL: z.string().url()
