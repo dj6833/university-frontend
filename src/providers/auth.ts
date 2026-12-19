@@ -18,12 +18,10 @@ const UserProfileSchema = z.object({
       const secureUrl = val.startsWith("http://") ? val.replace("http://", "https://") : val;
       const parsedUrl = new URL(secureUrl);
       const hostname = parsedUrl.hostname;
-      //Ensure the hostname itself is cloudinary
-      const isCloudinary = hostname === "cloudinary.com" || hostname.endsWith(".cloudinary.com");
 
-      // Returns true if safe, false triggers an instant structural rejection
+      // Ensure the hostname itself is cloudinary; false triggers an instant structural rejection
       return hostname === "cloudinary.com" || hostname.endsWith(".cloudinary.com");
-    } catch (e) {
+    } catch {
       return false;
     }
   }),
@@ -55,11 +53,11 @@ const parseSessionCookieHint = (): UserProfile | null => {
   const cookieArray = decodedCookie.split(";");
 
   for (let i = 0; i < cookieArray.length; i++) {
-    let cookie = cookieArray[i].trim();
+    const cookie = cookieArray[i].trim();
     if (cookie.indexOf(localSessionCookieName) === 0) {
       try {
         const rawJson = cookie.substring(localSessionCookieName.length);
-        const parsedRaw = JSON.parse(rawJson);
+        const parsedRaw: unknown = JSON.parse(rawJson);
         const result = UserProfileSchema.safeParse(parsedRaw);
 
         if (result.success) {
@@ -68,7 +66,7 @@ const parseSessionCookieHint = (): UserProfile | null => {
 
         // fail open to unauthenticated state if the session object shape is compromised
         return null;
-      } catch (error) {
+      } catch {
         return null;
       }
     }
@@ -86,7 +84,7 @@ export const authProvider: AuthProvider = {
     imageCldPubId,
   }: SignUpPayload) => {
     try {
-      const { data, error } = await authClient.signUp.email({
+      const { error } = await authClient.signUp.email({
         name,
         email,
         password,
@@ -123,9 +121,9 @@ export const authProvider: AuthProvider = {
   },
   login: async ({ email, password }) => {
     try {
-      const { data, error } = await authClient.signIn.email({
-        email: email,
-        password: password,
+      const { error } = await authClient.signIn.email({
+        email,
+        password,
       });
 
       if (error) {
@@ -169,9 +167,9 @@ export const authProvider: AuthProvider = {
     return { success: true };
   },
 
-  onError: async (error: any) => {
+  onError: async (error) => {
     // Read the clean .statusCode property thrown by your data provider helper
-    const status = error?.statusCode;
+    const status = (error as { statusCode?: number } | undefined)?.statusCode;
 
     if (status === 401) {
       clearSessionCookie();
@@ -216,7 +214,7 @@ export const authProvider: AuthProvider = {
         }
 
         // LOCAL TAMPER VALIDATION: logout on cookie-to-server data mismatch
-        const serverUser = data.user as any; // role is a custom additionalField on server, not on client, so using 'any' for now
+        const serverUser = data.user as typeof data.user & { role?: string };
         if (serverUser.role !== session.role || serverUser.email !== session.email) {
           console.warn("Security compromise or out-of-sync state detected. Closing user session.");
           clearSessionCookie();

@@ -1,7 +1,7 @@
 import { useDocumentTitle } from "@refinedev/react-router";
 import { APP_TITLE_SUFFIX, CLASS_CAPACITY_CONFIG} from "@/constants";
 import { AdvancedImage } from "@cloudinary/react";
-import { useShow, useLink, useGetToPath, useGetIdentity, CanAccess, useCan } from "@refinedev/core";
+import { useShow, useGetToPath, useGetIdentity, CanAccess, useCan } from "@refinedev/core";
 import { useTable } from "@refinedev/react-table";
 import { ColumnDef } from "@tanstack/react-table";
 import { useMemo } from "react";
@@ -15,7 +15,6 @@ import {
 } from "@/components/refine-ui/views/show-view";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Badge } from "@/components/ui/badge";
-import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Separator } from "@/components/ui/separator";
 import { bannerPhoto } from "@/lib/cloudinary";
@@ -48,17 +47,7 @@ const ClassesShow = () => {
     resource: "classes",
   });
 
-    const classDetails = query.data?.data;
-
-    const Link = useLink();
-    const getToPath = useGetToPath();
-    const targetPath = getToPath({
-        resource: {
-            name: "enrollments",
-        },
-        action: "create",
-        meta: { id: classDetails?.id ?? 0 },
-    });
+  const classDetails = query.data?.data;
 
   const studentColumns = useMemo<ColumnDef<ClassUser>[]>(
     () => [

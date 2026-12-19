@@ -9,7 +9,6 @@ import {text} from "@cloudinary/url-gen/qualifiers/source";
 import {Position} from "@cloudinary/url-gen/qualifiers/position";
 
 import { CLOUDINARY_CLOUD_NAME } from "@/constants";
-import {solid} from "@cloudinary/url-gen/actions/border";
 
 // Cloudinary instance.
 const cld = new Cloudinary({

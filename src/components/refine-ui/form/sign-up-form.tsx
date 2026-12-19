@@ -24,7 +24,6 @@ import {
 import { cn } from "@/lib/utils";
 
 import { ROLE_OPTIONS } from "@/constants";
-import UploadWidget from "@/components/upload-widget";
 import { UserRole } from "@/types";
 import { toast } from "sonner";
 import { useTodoToast } from "@/hooks/use-todo-toast.ts"
@@ -56,8 +55,6 @@ export const SignUpForm = () => {
       imageCldPubId: "",
     },
   });
-
-  const imagePublicId = form.watch("imageCldPubId");
 
   const onSubmit = async (values: RegisterFormValues) => {
     try {

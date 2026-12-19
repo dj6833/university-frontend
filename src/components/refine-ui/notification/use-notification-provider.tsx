@@ -12,6 +12,7 @@ const cleanToastText = (text: string | undefined): string | undefined => {
       const parsed = JSON.parse(text);
       // Safely extract just the inner message ("Access Denied...") or error keyword
       return parsed.message || parsed.error || text;
+    // eslint-disable-next-line @typescript-eslint/no-unused-vars -- removing (e) triggers upstream runtime errors
     } catch (e) {
       // Fallback to the original text if it's not valid JSON
       return text;
@@ -39,7 +40,7 @@ export function useNotificationProvider(): NotificationProvider {
           });
           return;
 
-        case "error":
+        case "error": {
           // Clean up the raw JSON body description text as before
           const cleanDesc = cleanToastText(description);
 
@@ -57,6 +58,7 @@ export function useNotificationProvider(): NotificationProvider {
             richColors: true,
           });
           return;
+        }
 
         case "progress": {
           const toastId = key || Date.now();

@@ -7,10 +7,16 @@ import { HttpError } from "@refinedev/core";
 if (!BACKEND_BASE_URL)
   throw new Error("BACKEND_BASE_URL is not configured. Please set VITE_BACKEND_BASE_URL in your .env file");
 
+interface ApiErrorBody {
+  message?: string;
+  error?: string;
+  errors?: HttpError["errors"];
+}
+
 // Reusable helper to intercept errors before any parsing happens
 const checkResponseError = async (response: Response): Promise<void> => {
   if (!response.ok) {
-    const body = await response.json().catch(() => ({})) as any;
+    const body = (await response.json().catch(() => ({}))) as ApiErrorBody;
 
     let defaultMessage = "An unexpected error occurred.";
     if (response.status === 401) defaultMessage = "Unauthorised: No active user session found, please login";
@@ -78,7 +84,7 @@ const options: CreateDataProviderOptions = {
       return params;
     },
 
-    mapResponse: async (response): Promise<any> => {
+    mapResponse: async (response) => {
       await checkResponseError(response);
       const payload: ListResponse = await response.json();
       return payload.data ?? [];
@@ -127,7 +133,7 @@ const options: CreateDataProviderOptions = {
 
     mapResponse: async (response) => {
       await checkResponseError(response);
-      const json = await response.json() as { data?: any };
+      const json = (await response.json()) as { data?: unknown };
       return {
         data: json.data ?? {},
       };

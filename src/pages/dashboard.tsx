@@ -80,9 +80,22 @@ const Dashboard = () => {
     studentsBySubject: Array<{ subjectName: string; totalEnrollments: number }>;
   }
 
-  const overviewQuery = useCustom<OverviewResponse>({ url: "api/stats/overview", method: "get" }) as any;
-  const latestQuery = useCustom<LatestResponse>({ url: "api/stats/latest", method: "get" }) as any;
-  const chartsQuery = useCustom<ChartsResponse>({ url: "api/stats/charts", method: "get" }) as any;
+  // const overviewQuery = useCustom<OverviewResponse>({ url: "api/stats/overview", method: "get" }) as any;
+  // const latestQuery = useCustom<LatestResponse>({ url: "api/stats/latest", method: "get" }) as any;
+  // const chartsQuery = useCustom<ChartsResponse>({ url: "api/stats/charts", method: "get" }) as any;
+
+    const overviewQuery = useCustom<{ data?: Partial<OverviewResponse> }>({
+    url: "api/stats/overview",
+    method: "get",
+  });
+  const latestQuery = useCustom<{ data?: LatestResponse }>({
+    url: "api/stats/latest",
+    method: "get",
+  });
+  const chartsQuery = useCustom<{ data?: ChartsResponse }>({
+    url: "api/stats/charts",
+    method: "get",
+  });
 
   const overviewData = overviewQuery?.result?.data?.data ?? {};
   const latestData = latestQuery?.result?.data?.data ?? { latestClasses: [], latestTeachers: [] };

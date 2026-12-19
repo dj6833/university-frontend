@@ -10,7 +10,7 @@ import { Breadcrumb } from "@/components/refine-ui/layout/breadcrumb";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Separator } from "@/components/ui/separator";
-import { DOCUMENT_OPTIONS, DOCUMENT_TYPES } from "@/constants";
+import { DOCUMENT_OPTIONS } from "@/constants";
 
 import {
   Form,

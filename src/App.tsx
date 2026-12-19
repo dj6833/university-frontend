@@ -5,7 +5,6 @@ import { RefineKbar, RefineKbarProvider } from "@refinedev/kbar";
 import { useEffect } from "react";
 
 import routerProvider, {
-  DocumentTitleHandler,
   NavigateToResource,
   UnsavedChangesNotifier
 } from "@refinedev/react-router";
@@ -161,7 +160,6 @@ function RefineLayoutWrapper({ children }: { children: React.ReactNode }) {
 // );
 
 function App() {
-  const schoolName = "University of Oakfield";
   return (
     <BrowserRouter>
       <VercelAnalytics />
@@ -226,9 +224,9 @@ function App() {
                     clientConfig: {
                       defaultOptions: {
                         queries: {
-                          retry: (failureCount, error: any) => {
+                          retry: (failureCount, error) => {
                             // Because we throw HttpError, statusCode is guaranteed to be a number
-                            const status = error?.statusCode;
+                            const status = (error as { statusCode?: number })?.statusCode;
 
                             if (status === 401 || status === 403) {
                               return false; // Fail instantly for authentication and permission blocks

@@ -14,7 +14,6 @@ import { ColumnDef } from "@tanstack/react-table";
 import { useTable } from "@refinedev/react-table";
 
 import { Badge } from "@/components/ui/badge";
-import { Input } from "@/components/ui/input";
 import { ListView } from "@/components/refine-ui/views/list-view";
 import { Breadcrumb } from "@/components/refine-ui/layout/breadcrumb";
 import { DataTable } from "@/components/refine-ui/data-table/data-table";
@@ -28,7 +27,6 @@ import {DropdownMenu, DropdownMenuContent, DropdownMenuTrigger} from "@/componen
 import {
     Drawer,
     DrawerContent,
-    DrawerDescription,
     DrawerHeader,
     DrawerTitle,
     DrawerTrigger,
@@ -181,7 +179,16 @@ type EnrolmentListItem = {
 //     );
 // }
 
-export function RowActionsCell({ enrollment }: any) {
+interface RowActionsCellProps {
+    enrollment: {
+        id: string | number;
+        classes: {
+            id: string | number;
+        };
+    };
+}
+
+export function RowActionsCell({ enrollment }: RowActionsCellProps) {
     const [open, setOpen] = useState(false);
     const isMobile = useIsMobile();
 
@@ -270,7 +277,6 @@ const EnrolmentList = () => {
     */
 
   const [searchQuery, setSearchQuery] = useState("");
-  const navigate = useNavigate();
 
     const enrolmentColumns = useMemo<ColumnDef<EnrolmentListItem>[]>(
         () => [

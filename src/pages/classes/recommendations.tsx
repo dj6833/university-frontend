@@ -177,7 +177,7 @@ export const RecommendedClassList = () => {
     const apiBaseUrl = dataProvider.getApiUrl();
     useDocumentTitle(`Class Recommendations ${APP_TITLE_SUFFIX}`);
 
-    const { query } = useCustom<RecommendationItem[]>({
+    const { query } = useCustom<{ data?: RecommendationItem[] }>({
         url: `${apiBaseUrl}classes/recommendations`,
         method: "get",
         queryOptions: {
@@ -186,7 +186,8 @@ export const RecommendedClassList = () => {
         }
     });
 
-    const recommendations: RecommendationItem[] = (query.data as any)?.data?.data ?? [];
+    const recommendations: RecommendationItem[] = query.data?.data?.data ?? [];
+    
     const isLoading = query.isLoading;
     const isError = query.isError;
 

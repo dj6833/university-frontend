@@ -13,14 +13,12 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import { Badge } from "@/components/ui/badge";
-import { Input } from "@/components/ui/input";
 import { ListView } from "@/components/refine-ui/views/list-view";
 import { CreateButton } from "@/components/refine-ui/buttons/create";
 import { Breadcrumb } from "@/components/refine-ui/layout/breadcrumb";
 import { DataTable } from "@/components/refine-ui/data-table/data-table";
 import { ShowButton } from "@/components/refine-ui/buttons/show";
 import { Subject, Department } from "@/types";
-import { DEPARTMENT_OPTIONS } from "@/constants";
 import {useList} from "@refinedev/core";
 import { SearchInput } from "@/components/search-input";
 
