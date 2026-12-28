@@ -49,6 +49,7 @@
     "class-variance-authority": "^0.7.1",
     "clsx": "^2.1.1",
     "cmdk": "^1.1.1",
+    "cn": "^0.5.2",
     "date-fns": "^4.1.0",
     "dayjs": "^1.10.7",
     "embla-carousel-react": "^8.6.0",
@@ -56,8 +57,9 @@
     "lucide-react": "^0.487.0",
     "next-themes": "^0.4.6",
     "postcss": "^8.5.3",
+    "radix-ui": "^1.9.1",
     "react": "19.1.0",
-    "react-day-picker": "^10.0.1",
+    "react-day-picker": "^10.0.3",
     "react-dom": "19.1.0",
     "react-hook-form": "^7.57.0",
     "react-resizable-panels": "^2.1.8",
@@ -97,7 +99,7 @@
     "start": "serve -s dist -l 5173",
     "refine": "refine",
     "test:e2e": "playwright test",
-    "lint": "eslint src",
+    "lint": "eslint src --max-warnings=0",
     "typecheck": "tsc --noEmit"
   },
   "browserslist": {

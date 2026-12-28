@@ -188,7 +188,7 @@ const Dashboard = () => {
                         isAnimationActive={true}
                         animationDuration={800}
                     >
-                      {chartsData.studentsPerDepartment?.map((entry, index) => (
+                      {chartsData.studentsPerDepartment?.map((_, index) => (
                           <Cell key={`cell-${index}`} fill={HARDCODED_PALETTE[index % HARDCODED_PALETTE.length]} />
                       ))}
                     </Pie>

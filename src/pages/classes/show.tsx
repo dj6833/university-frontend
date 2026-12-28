@@ -1,7 +1,7 @@
 import { useDocumentTitle } from "@refinedev/react-router";
 import { APP_TITLE_SUFFIX, CLASS_CAPACITY_CONFIG} from "@/constants";
 import { AdvancedImage } from "@cloudinary/react";
-import { useShow, useGetToPath, useGetIdentity, CanAccess, useCan } from "@refinedev/core";
+import { useShow, useGetIdentity, CanAccess, useCan } from "@refinedev/core";
 import { useTable } from "@refinedev/react-table";
 import { ColumnDef } from "@tanstack/react-table";
 import { useMemo } from "react";

@@ -182,7 +182,7 @@ type EnrolmentListItem = {
 interface RowActionsCellProps {
     enrollment: {
         id: string | number;
-        classes: {
+        classes?: {
             id: string | number;
         };
     };
@@ -194,17 +194,19 @@ export function RowActionsCell({ enrollment }: RowActionsCellProps) {
 
     const MenuItems = () => (
         <>
-            <ShowButton
-                resource="classes"
-                recordItemId={enrollment.classes.id}
-                meta={{
-                    onClick: () => setOpen(false)
-                }}
-                className="w-full justify-start shadow-none bg-transparent hover:bg-muted text-foreground h-10 px-4 font-normal gap-2 border-0 outline-none cursor-pointer"
-            >
-                <Eye className="h-4 w-4 text-muted-foreground" />
-                <span>View Class</span>
-            </ShowButton>
+            {enrollment.classes?.id !== undefined && (
+                <ShowButton
+                    resource="classes"
+                    recordItemId={enrollment.classes.id}
+                    meta={{
+                        onClick: () => setOpen(false),
+                    }}
+                    className="w-full justify-start shadow-none bg-transparent hover:bg-muted text-foreground h-10 px-4 font-normal gap-2 border-0 outline-none cursor-pointer"
+                >
+                    <Eye className="h-4 w-4 text-muted-foreground" />
+                    <span>View Class</span>
+                </ShowButton>
+            )}
 
             {/*todo - tbc why the below confirm-* props are complaining? Use defaults for now*/}
             <DeleteButton

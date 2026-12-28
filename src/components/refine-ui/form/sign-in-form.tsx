@@ -76,7 +76,7 @@ export const SignInForm = () => {
       // Clean the credentials out of the browser address bar for security
       window.history.replaceState({}, document.title, window.location.pathname);
     }
-  }, [searchParams, form, toast]);
+  }, [searchParams, form]);
 
 
 

@@ -28,13 +28,14 @@ interface DocumentRecord {
     createdAt: string;
 }
 
+const streamDocUrlPrefix =  `${BACKEND_BASE_URL}documents/`;
+const streamDocUrlSuffix = "/download"
+
 const DocumentsListPage = () => {
     useDocumentTitle(`My Documents ${APP_TITLE_SUFFIX}`);
     const { create } = useNavigation();
     const [searchQuery, setSearchQuery] = useState("");
     const [selectedDocType, setSelectedDocType] = useState<string>("all");
-    const streamDocUrlPrefix =  `${BACKEND_BASE_URL}documents/`;
-    const streamDocUrlSuffix = "/download"
 
     const documentColumns = useMemo<ColumnDef<DocumentRecord>[]>(
         () => [

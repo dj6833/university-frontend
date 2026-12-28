@@ -28,5 +28,22 @@ export default defineConfig(
       "@typescript-eslint/no-explicit-any": "error",
       "@typescript-eslint/no-unused-vars": ["warn", { argsIgnorePattern: "^_" }],
     },
+  },
+  {
+    // Why this rule is turned off here:
+    // These UI library files come from shadcn/ui and Refine, and they naturally
+    // export helper functions/styles alongside components. Turning off this
+    // refresh warning stops ESLint from telling us to rewrite those library files.
+    //
+    // Why other rules are NOT turned off here:
+    // We have customized some of these files (like sign-in-form and data-table),
+    // so we keep all other lint rules active to catch real bugs in our changes.
+    files: [
+      "src/components/ui/**/*.{ts,tsx}",
+      "src/components/refine-ui/**/*.{ts,tsx}",
+    ],
+    rules: {
+      "react-refresh/only-export-components": "off",
+    },
   }
 );
